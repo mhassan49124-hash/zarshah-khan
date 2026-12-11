@@ -1,0 +1,1045 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Laiba</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffe0ef, #ffb6d5, #ffd6e8);
+    color: #a83270;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    padding: 25px 15px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.box {
+    width: min(420px, 94%);
+    background: rgba(255,255,255,0.75);
+    padding: 30px 20px;
+    border-radius: 30px;
+    box-shadow: 0 10px 35px rgba(210,70,140,0.18);
+    text-align: center;
+}
+
+h1 {
+    color: #e84393;
+    text-align: center;
+}
+
+h2, p {
+    text-align: center;
+}
+
+p {
+    color: #9b3b70;
+    line-height: 1.6;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 13px 27px;
+    background: #ed65a7;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px;
+    box-shadow: 0 5px 15px rgba(220,70,140,0.2);
+    touch-action: manipulation;
+}
+
+button:hover {
+    background: #d9438e;
+}
+
+/* PASSCODE PAGE */
+
+.birthday-photo {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 15px;
+    border: 4px solid #ffb6d5;
+    box-shadow: 0 5px 20px rgba(232,67,147,0.25);
+}
+
+#passDisplay {
+    background: white;
+    padding: 12px;
+    border-radius: 20px;
+    font-size: 25px;
+    letter-spacing: 10px;
+    margin: 20px auto;
+    width: 200px;
+    color: #d9438e;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 60px);
+    gap: 10px;
+    justify-content: center;
+}
+
+.keypad button {
+    width: 60px;
+    height: 55px;
+    padding: 0;
+    font-size: 20px;
+    background: #f6a4ca;
+}
+
+/* MIDNIGHT COUNTDOWN */
+
+#midnightScreen {
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffe0ef, #ffb6d5, #ffd6e8);
+}
+
+.midnight-box {
+    position: relative;
+    z-index: 5;
+    width: min(420px, 94%);
+    background: rgba(255,255,255,0.8);
+    padding: 35px 20px;
+    border-radius: 30px;
+    box-shadow: 0 10px 35px rgba(210,70,140,0.2);
+}
+
+.midnight-title {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.clock {
+    font-size: clamp(38px, 10vw, 55px);
+    font-weight: bold;
+    color: #e84393;
+    margin: 25px 0;
+    text-shadow: 0 0 15px #ffadd2;
+}
+
+.clock-label {
+    font-size: 17px;
+    color: #9b3b70;
+}
+
+#midnightBalloons {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    display: none;
+    z-index: 2;
+}
+
+.flying-balloon {
+    position: absolute;
+    bottom: -160px;
+    width: 55px;
+    height: 72px;
+    border-radius: 50% 50% 45% 45%;
+    animation: flyUp 3.5s ease-in forwards;
+}
+
+.flying-balloon::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 55px;
+    background: #d88cae;
+    top: 70px;
+    left: 50%;
+}
+
+.flying-balloon:nth-child(1) {
+    left: 5%;
+    background: #ff5fa2;
+}
+
+.flying-balloon:nth-child(2) {
+    left: 25%;
+    background: #b47aff;
+    animation-delay: .3s;
+}
+
+.flying-balloon:nth-child(3) {
+    left: 45%;
+    background: #ff9f9f;
+    animation-delay: .6s;
+}
+
+.flying-balloon:nth-child(4) {
+    left: 65%;
+    background: #70d6bd;
+    animation-delay: .2s;
+}
+
+.flying-balloon:nth-child(5) {
+    left: 85%;
+    background: #ffb6d5;
+    animation-delay: .5s;
+}
+
+.flying-balloon:nth-child(6) {
+    left: 15%;
+    background: #e5a4ff;
+    animation-delay: .8s;
+}
+
+.flying-balloon:nth-child(7) {
+    left: 75%;
+    background: #ffcf70;
+    animation-delay: .9s;
+}
+
+@keyframes flyUp {
+    0% {
+        bottom: -160px;
+        transform: rotate(-10deg);
+    }
+    100% {
+        bottom: 115%;
+        transform: rotate(15deg);
+    }
+}
+
+.midnight-celebration {
+    display: none;
+    color: #e84393;
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 15px;
+    animation: celebrationPop .7s ease-in-out infinite alternate;
+}
+
+@keyframes celebrationPop {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+/* WELCOME PAGE */
+
+#welcomeScreen .box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.creator {
+    font-size: 17px;
+    color: #9b5480;
+}
+
+.laiba-name {
+    font-size: 48px;
+    margin: 10px 0;
+    color: #e84393;
+}
+
+.celebrate {
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+/* BIRTHDAY PHOTO PAGE */
+
+.photo {
+    width: 230px;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 25px;
+    box-shadow: 0 0 20px #ff3cac, 0 0 40px #ff3cac;
+}
+
+.neon-line {
+    height: 5px;
+    width: 230px;
+    margin: 22px auto;
+    border-radius: 10px;
+    background: #ff3cac;
+    box-shadow: 0 0 8px #ff3cac, 0 0 20px #ff3cac, 0 0 35px #ff3cac;
+}
+
+/* YES AND NO BUTTONS */
+
+.buttons-area {
+    width: 100%;
+    min-height: 120px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    padding-top: 10px;
+}
+
+.yes-btn {
+    position: relative;
+    z-index: 2;
+}
+
+.no-btn {
+    position: absolute;
+    left: 65%;
+    top: 10px;
+    z-index: 3;
+    white-space: nowrap;
+    margin: 8px;
+}
+
+/* BALLOON PAGE */
+
+.balloon-area {
+    display: grid;
+    grid-template-columns: repeat(2, 120px);
+    gap: 25px 35px;
+    justify-content: center;
+    align-items: center;
+    margin: 25px auto;
+}
+
+.balloon-wrap {
+    width: 120px;
+    min-height: 155px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.balloon {
+    width: 85px;
+    height: 110px;
+    border-radius: 50% 50% 45% 45%;
+    position: relative;
+    cursor: pointer;
+    box-shadow:
+        inset -10px -8px 15px rgba(0,0,0,0.10),
+        inset 8px 8px 15px rgba(255,255,255,0.6),
+        0 8px 15px rgba(255,105,180,0.2);
+    animation: floatBalloon 2.5s ease-in-out infinite;
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 40px;
+    background: #d88cae;
+    bottom: -40px;
+    left: 50%;
+}
+
+.balloon::before {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 36px;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 10px solid #f8a5ca;
+}
+
+.balloon.pink {
+    background: linear-gradient(135deg, #ffb6d5, #ff5fa2);
+}
+
+.balloon.purple {
+    background: linear-gradient(135deg, #e5c5ff, #b47aff);
+}
+
+.balloon.peach {
+    background: linear-gradient(135deg, #ffd5c2, #ff9f9f);
+}
+
+.balloon.mint {
+    background: linear-gradient(135deg, #c5f4e5, #70d6bd);
+}
+
+@keyframes floatBalloon {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+        transform: translateY(-13px) rotate(3deg);
+    }
+}
+
+.balloon-message {
+    display: none;
+    background: white;
+    color: #e84393;
+    padding: 12px 10px;
+    border-radius: 18px;
+    font-weight: bold;
+    text-align: center;
+    width: 125px;
+    min-height: 75px;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 18px rgba(232,67,147,0.2);
+    font-size: 14px;
+}
+
+.balloon.popped {
+    animation: popBalloon 0.25s forwards;
+}
+
+@keyframes popBalloon {
+    to {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+#balloonDone {
+    display: none;
+}
+
+/* CAKE PAGE */
+
+.cake {
+    font-size: 110px;
+    animation: cakeFloat 2s infinite ease-in-out;
+}
+
+@keyframes cakeFloat {
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* SWEET MEMORY PAGE */
+
+.zarshah-photo {
+    display: block;
+    width: min(100%, 300px);
+    height: 340px;
+    object-fit: contain;
+    object-position: center;
+    margin: 22px auto;
+    border-radius: 18px;
+}
+
+/* BIRTHDAY MESSAGE PAGE */
+
+.letter {
+    background: #fff7fb;
+    border: 2px dashed #f39bc3;
+    border-radius: 20px;
+    padding: 22px;
+    line-height: 1.8;
+    color: #99416f;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    min-height: 150px;
+}
+
+#typedMessage::after {
+    content: "|";
+    color: #e84393;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.sparkle {
+    font-size: 20px;
+    margin: 5px;
+}
+
+#letterScreen .box {
+    max-width: 520px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media screen and (max-width: 600px) {
+    .screen {
+        padding: 15px 10px;
+        min-height: 100vh;
+        min-height: 100svh;
+    }
+
+    .box,
+    .midnight-box {
+        width: 100%;
+        max-width: 420px;
+        padding: 25px 15px;
+        border-radius: 24px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+
+    .laiba-name {
+        font-size: 40px;
+    }
+
+    .photo {
+        width: min(230px, 75vw);
+        height: min(230px, 75vw);
+    }
+
+    .birthday-photo {
+        width: 125px;
+        height: 125px;
+    }
+
+    #memoryScreen {
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 18px 12px;
+    }
+
+    #memoryScreen .box {
+        width: 100%;
+        max-width: 420px;
+        padding: 22px 15px;
+    }
+
+    .zarshah-photo {
+        width: min(100%, 210px);
+        height: 250px;
+        object-fit: contain;
+        object-position: center;
+        margin: 20px auto;
+    }
+
+    .buttons-area {
+        min-height: 120px;
+        gap: 10px;
+    }
+
+    .balloon-area {
+        grid-template-columns: repeat(2, minmax(100px, 120px));
+        gap: 20px 15px;
+    }
+
+    .balloon-wrap {
+        width: 100%;
+    }
+
+    .balloon-message {
+        width: 100%;
+        min-height: 75px;
+        font-size: 13px;
+    }
+
+    .clock {
+        font-size: 42px;
+    }
+
+    .midnight-title {
+        font-size: 25px;
+    }
+
+    .letter {
+        padding: 15px;
+        font-size: 14px;
+    }
+
+    button {
+        max-width: 100%;
+        padding: 12px 20px;
+        font-size: 15px;
+    }
+
+    .keypad {
+        grid-template-columns: repeat(3, 58px);
+    }
+}
+
+@media screen and (max-width: 360px) {
+    .balloon-area {
+        gap: 15px 8px;
+    }
+
+    .balloon {
+        width: 72px;
+        height: 95px;
+    }
+
+    .clock {
+        font-size: 35px;
+    }
+
+    .laiba-name {
+        font-size: 35px;
+    }
+
+    .zarshah-photo {
+        width: min(100%, 190px);
+        height: 220px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: PASSCODE -->
+
+<section class="screen active" id="passScreen">
+    <div class="box">
+
+        <img src="birthday.jpeg" class="birthday-photo" alt="Birthday Photo">
+
+        <h1>A Little Surprise!</h1>
+        <p>Enter the secret code to unlock your surprise</p>
+
+        <div id="passDisplay">____</div>
+
+        <div class="keypad">
+            <button onclick="addNumber('1')">1</button>
+            <button onclick="addNumber('2')">2</button>
+            <button onclick="addNumber('3')">3</button>
+            <button onclick="addNumber('4')">4</button>
+            <button onclick="addNumber('5')">5</button>
+            <button onclick="addNumber('6')">6</button>
+            <button onclick="addNumber('7')">7</button>
+            <button onclick="addNumber('8')">8</button>
+            <button onclick="addNumber('9')">9</button>
+            <button onclick="clearCode()">Clear</button>
+            <button onclick="addNumber('0')">0</button>
+            <button onclick="checkCode()">✓</button>
+        </div>
+
+        <p id="passError"></p>
+    </div>
+</section>
+
+<!-- PAGE 2: MIDNIGHT COUNTDOWN -->
+
+<section class="screen" id="midnightScreen">
+
+    <div class="midnight-box">
+        <h1 class="midnight-title">A Special Moment is Coming! 💗</h1>
+
+        <p id="midnightText">
+            Waiting for your special moment...
+        </p>
+
+        <div class="clock" id="clockDisplay">11:59:00</div>
+
+        <div class="clock-label" id="clockLabel">
+            PM → 12:00 AM
+        </div>
+
+        <div class="midnight-celebration" id="midnightCelebration">
+            HAPPY BIRTHDAY! 🎉
+        </div>
+    </div>
+
+    <div id="midnightBalloons">
+        <div class="flying-balloon"></div>
+        <div class="flying-balloon"></div>
+        <div class="flying-balloon"></div>
+        <div class="flying-balloon"></div>
+        <div class="flying-balloon"></div>
+        <div class="flying-balloon"></div>
+        <div class="flying-balloon"></div>
+    </div>
+
+</section>
+
+<!-- PAGE 3: WELCOME -->
+
+<section class="screen" id="welcomeScreen">
+    <div class="box">
+        <p class="creator">Zarshah created something special for</p>
+        <h1 class="laiba-name">Laiba</h1>
+        <div class="sparkle">✨ 🌸 ✨</div>
+        <h2 class="celebrate">IT'S TIME TO CELEBRATE</h2>
+        <h2>20th Birthday</h2>
+        <button onclick="showScreen('birthdayScreen')">Begin 💗</button>
+    </div>
+</section>
+
+<!-- PAGE 4: BIRTHDAY PHOTO -->
+
+<section class="screen" id="birthdayScreen">
+    <div class="box">
+        <h1>Happy Birthday Laiba! 🎀</h1>
+        <p>Today is all about you!</p>
+
+        <img class="photo" src="bear.jpeg" alt="Birthday Photo">
+
+        <div class="neon-line"></div>
+
+        <h2>Do you like your surprise? 💕</h2>
+
+        <div class="buttons-area">
+            <button class="yes-btn" onclick="showScreen('balloonScreen')">
+                Yes 💗
+            </button>
+
+            <button class="no-btn" id="noButton">
+                No 🙈
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- PAGE 5: POP BALLOONS -->
+
+<section class="screen" id="balloonScreen">
+    <div class="box">
+        <h1>Pop the Balloons! 🎈</h1>
+        <p>Tap each balloon and discover a little message 💕</p>
+
+        <div class="balloon-area">
+
+            <div class="balloon-wrap">
+                <div class="balloon pink" onclick="popBalloon(this)"></div>
+                <div class="balloon-message">I am lucky to have you 💗</div>
+            </div>
+
+            <div class="balloon-wrap">
+                <div class="balloon purple" onclick="popBalloon(this)"></div>
+                <div class="balloon-message">My Happy Place! 🎂</div>
+            </div>
+
+            <div class="balloon-wrap">
+                <div class="balloon peach" onclick="popBalloon(this)"></div>
+                <div class="balloon-message">You are my favourite part of life 💕</div>
+            </div>
+
+            <div class="balloon-wrap">
+                <div class="balloon mint" onclick="popBalloon(this)"></div>
+                <div class="balloon-message">You are my sunshine ☀️</div>
+            </div>
+
+        </div>
+
+        <button id="balloonDone" onclick="showScreen('cakeScreen')">
+            Continue 💖
+        </button>
+    </div>
+</section>
+
+<!-- PAGE 6: CAKE -->
+
+<section class="screen" id="cakeScreen">
+    <div class="box">
+        <h1>Blow the candles, Laiba! ✨</h1>
+        <div class="cake">🎂</div>
+        <p>May your day be filled with happiness, love and beautiful surprises!</p>
+        <button onclick="showScreen('memoryScreen')">Next 💗</button>
+    </div>
+</section>
+
+<!-- PAGE 7: SWEET MEMORY -->
+
+<section class="screen" id="memoryScreen">
+    <div class="box">
+        <h1>Some Sweet Moment 🌸</h1>
+        <p>Little memories, big smiles!</p>
+
+        <img class="zarshah-photo" src="zarshah.jpeg" alt="Sweet memory">
+
+        <p>Beautiful moments to remember 💕</p>
+
+        <button onclick="showScreen('clickScreen')">Continue 💗</button>
+    </div>
+</section>
+
+<!-- PAGE 8: SPECIAL MESSAGE -->
+
+<section class="screen" id="clickScreen">
+    <div class="box">
+        <div style="font-size:65px;">💌</div>
+        <h1>A Special Message</h1>
+        <p>Someone has something special to tell you...</p>
+
+        <button onclick="openMessage()">Laiba 💗</button>
+    </div>
+</section>
+
+<!-- PAGE 9: FINAL BIRTHDAY MESSAGE -->
+
+<section class="screen" id="letterScreen">
+    <div class="box">
+        <h1>Happiest Birthdayyy Labboo 🎂</h1>
+
+        <div class="letter" id="typedMessage"></div>
+    </div>
+</section>
+
+<script>
+
+let enteredCode = "";
+let poppedCount = 0;
+let typingTimer;
+let countdownTimer;
+let celebrationTimer;
+
+/* PASSCODE */
+
+function addNumber(number) {
+    if (enteredCode.length < 4) {
+        enteredCode += number;
+
+        document.getElementById("passDisplay").textContent =
+            "•".repeat(enteredCode.length) +
+            "_".repeat(4 - enteredCode.length);
+    }
+
+    if (enteredCode.length === 4) {
+        checkCode();
+    }
+}
+
+function clearCode() {
+    enteredCode = "";
+    document.getElementById("passDisplay").textContent = "____";
+    document.getElementById("passError").textContent = "";
+}
+
+function checkCode() {
+    if (enteredCode === "2006") {
+        document.getElementById("passError").textContent = "";
+        startMidnightCountdown();
+    } else {
+        document.getElementById("passError").textContent =
+            "Wrong code! Try again 💗";
+
+        enteredCode = "";
+        document.getElementById("passDisplay").textContent = "____";
+    }
+}
+
+/* SCREEN NAVIGATION */
+
+function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+    window.scrollTo(0, 0);
+}
+
+/* MIDNIGHT COUNTDOWN */
+
+function startMidnightCountdown() {
+    clearInterval(countdownTimer);
+    clearTimeout(celebrationTimer);
+
+    showScreen("midnightScreen");
+
+    let remainingSeconds = 60;
+
+    const clock = document.getElementById("clockDisplay");
+    const midnightText = document.getElementById("midnightText");
+    const celebration = document.getElementById("midnightCelebration");
+    const balloons = document.getElementById("midnightBalloons");
+    const clockLabel = document.getElementById("clockLabel");
+
+    balloons.style.display = "none";
+    celebration.style.display = "none";
+
+    midnightText.textContent = "Waiting for your special moment...";
+    clockLabel.textContent = "Countdown";
+
+    function updateClock() {
+        let totalSeconds = (23 * 3600) + (59 * 60) + (60 - remainingSeconds);
+
+        let hours = Math.floor(totalSeconds / 3600) % 24;
+        let minutes = Math.floor((totalSeconds % 3600) / 60);
+        let seconds = totalSeconds % 60;
+
+        let displayHours = hours % 12 || 12;
+
+        clock.textContent =
+            String(displayHours).padStart(2, "0") + ":" +
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+    }
+
+    updateClock();
+
+    countdownTimer = setInterval(() => {
+        remainingSeconds--;
+
+        if (remainingSeconds > 0) {
+            updateClock();
+        } else {
+            clearInterval(countdownTimer);
+
+            clock.textContent = "12:00:00";
+            clockLabel.textContent = "";
+            midnightText.textContent = "The wait is over!";
+            celebration.style.display = "block";
+            balloons.style.display = "block";
+
+            celebrationTimer = setTimeout(() => {
+                showScreen("welcomeScreen");
+            }, 4000);
+        }
+
+    }, 1000);
+}
+
+/* NO BUTTON MOVEMENT */
+
+const noButton = document.getElementById("noButton");
+
+function moveNoButton() {
+    const area = document.querySelector(".buttons-area");
+    const yesButton = document.querySelector(".yes-btn");
+
+    const areaRect = area.getBoundingClientRect();
+    const yesRect = yesButton.getBoundingClientRect();
+
+    const maxX = area.clientWidth - noButton.offsetWidth;
+    const maxY = area.clientHeight - noButton.offsetHeight;
+
+    let newX = 0;
+    let newY = 0;
+    let safePositionFound = false;
+
+    for (let i = 0; i < 150; i++) {
+
+        let testX = Math.random() * Math.max(0, maxX);
+        let testY = Math.random() * Math.max(0, maxY);
+
+        const yesLeft = yesRect.left - areaRect.left;
+        const yesRight = yesRect.right - areaRect.left;
+        const yesTop = yesRect.top - areaRect.top;
+        const yesBottom = yesRect.bottom - areaRect.top;
+
+        const overlapsYes =
+            testX < yesRight &&
+            testX + noButton.offsetWidth > yesLeft &&
+            testY < yesBottom &&
+            testY + noButton.offsetHeight > yesTop;
+
+        if (!overlapsYes) {
+            newX = testX;
+            newY = testY;
+            safePositionFound = true;
+            break;
+        }
+    }
+
+    if (!safePositionFound) {
+        newX = maxX;
+        newY = 10;
+    }
+
+    noButton.style.position = "absolute";
+    noButton.style.left = newX + "px";
+    noButton.style.top = newY + "px";
+}
+
+noButton.addEventListener("mouseenter", moveNoButton);
+
+noButton.addEventListener("touchstart", function(event) {
+    event.preventDefault();
+    moveNoButton();
+});
+
+/* POP BALLOONS */
+
+function popBalloon(balloon) {
+    if (balloon.classList.contains("popped")) return;
+
+    const message = balloon.nextElementSibling;
+
+    balloon.classList.add("popped");
+
+    setTimeout(() => {
+        balloon.style.display = "none";
+        message.style.display = "flex";
+    }, 200);
+
+    poppedCount++;
+
+    if (poppedCount === 4) {
+        document.getElementById("balloonDone").style.display =
+            "inline-block";
+    }
+}
+
+/* BIRTHDAY MESSAGE TYPING */
+
+const birthdayMessage = `❤️🥹🎂 Allah tumhein hamesha khush rakhe, tumhari life ko endless happiness, success aur blessings se bhar de. May Allah fulfil all your dreams and protect you from every difficulty. Ameen! 🤍
+
+Pata hi nahi chala school days kab guzar gaye, but those memories will always be special. School ki friendship aur woh saari choti choti memories will always have a special place.
+
+I hope tumhari life mein hamesha achay log, beautiful moments aur endless reasons to smile hon. Keep growing, keep shining and never stop being the amazing person you are.
+
+Enjoy your special day to the fullest. Once again, happiest birthday! Lots of love and duas for you. 🫶🏻💗✨`;
+
+function openMessage() {
+    showScreen("letterScreen");
+
+    const messageBox = document.getElementById("typedMessage");
+
+    messageBox.textContent = "";
+
+    let index = 0;
+
+    clearInterval(typingTimer);
+
+    typingTimer = setInterval(() => {
+
+        messageBox.textContent += birthdayMessage.charAt(index);
+        index++;
+
+        if (index >= birthdayMessage.length) {
+            clearInterval(typingTimer);
+        }
+
+        window.scrollTo(0, document.body.scrollHeight);
+
+    }, 35);
+}
+
+</script>
+
+</body>
+</html>
